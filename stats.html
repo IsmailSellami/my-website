@@ -16,6 +16,10 @@
     <canvas id="chart" width="500" height="500" ></canvas>
 
     <script>
+         const data = JSON.parse(localStorage.getItem("stats"));
+    if (!data) {
+        document.body.innerHTML = "<h2>Aucune donnée trouvée. Revenez sur la page principale et cliquez sur Submit.</h2>";
+    } else {
         const data = JSON.parse(localStorage.getItem("stats"));
 
         // القيم الحقيقية
@@ -61,7 +65,12 @@
             },
             plugins: [ChartDataLabels] // تفعيل الـ plugin
         });
+        
+        plugins: [ChartDataLabels]
+    }
     </script>
-
+<script>
+  console.log(typeof ChartDataLabels); // should NOT be "undefined"
+</script>
 </body>
 </html>
