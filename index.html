@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Salaire</title>
+</head>
+<body class="App-header">
+
+    <div class="ka3">
+        <label>Votre salaire:</label>
+        <input onchange="calculate()" type="number" id="sa" placeholder="Salaire..." />
+    </div>
+
+    <div class="ka3">
+        <label>Flouss kra:</label>
+        <input onchange="calculate()" type="number" id="kr" placeholder="Kra..." />
+    </div>
+
+    <div class="ka3">
+        <label>Fatoryt ildhaw:</label>
+        <input onchange="calculate()" type="number" id="th" placeholder="Thaw..." />
+    </div>
+
+    <div class="ka3">
+        <label>Fatoryt ilma2:</label>
+        <input onchange="calculate()" type="number" id="ma" placeholder="Ma2..." />
+    </div>
+
+    <div class="ka3">
+        <label>Compte epargne:</label>
+        <input onchange="calculate()" type="number" id="ep" placeholder="Epargne..." />
+    </div>
+
+    <div class="ka3">
+        <label>Le reste:</label>
+        <input onchange="calculate()" type="number" id="re" readonly />
+    </div>
+
+    <div class="ka3">
+        
+        <button onclick="goStats()">Submit</button>
+        <button type="reset" >Annuler</button>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

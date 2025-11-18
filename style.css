@@ -1,0 +1,45 @@
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+
+.ka3 {
+  display: block;
+  margin: 10px auto;
+}
+
+label {
+  margin: 10px;
+  font-family: 'Arial', sans-serif;
+}
+
+input, button {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin: 15px;
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 0 5px #61dafb;
+}
+
+button {
+  cursor: pointer;
+  background: #61dafb;
+  color: #000;
+  font-weight: bold;
+}
+canvas {
+  font-size:   0px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
