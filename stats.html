@@ -7,33 +7,35 @@
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body class="App-header">
 
     <h2>Statistiques</h2>
 
     <!-- PIE CHART -->
-    <canvas id="chart" width="500" height="500" ></canvas>
+    <canvas id="chart" width="500" height="500"></canvas>
 
     <script>
-         const data = JSON.parse(localStorage.getItem("stats"));
+    const data = JSON.parse(localStorage.getItem("stats"));
     if (!data) {
         document.body.innerHTML = "<h2>Aucune donnée trouvée. Revenez sur la page principale et cliquez sur Submit.</h2>";
     } else {
-        const data = JSON.parse(localStorage.getItem("stats"));
-
-        // القيم الحقيقية
         const values = [data.kr, data.th, data.ma, data.ep, data.re];
         const labels = ["Kra", "Thaww", "Ma2", "Epargne", "Reste"];
-        const total = values.reduce((a,b)=>a+b,0);
+        const total = values.reduce((a, b) => a + b, 0);
 
         new Chart(document.getElementById("chart"), {
             type: "pie",
             data: {
                 labels: labels,
                 datasets: [{
-                    data: values, // القيم الحقيقية
-                    backgroundColor:["#FF6384","#36A2EB","#FFCE56","#4BC0C0","#9966FF"],
+                    data: values,
+                    backgroundColor: [
+                        "#FF6384",
+                        "#36A2EB",
+                        "#FFCE56",
+                        "#4BC0C0",
+                        "#9966FF"
+                    ],
                     radius: "90%"
                 }]
             },
@@ -42,9 +44,9 @@
                 plugins: {
                     tooltip: {
                         callbacks: {
-                            label: function(context){
+                            label: function(context) {
                                 let val = context.raw;
-                                let percent = ((val/total)*100).toFixed(1);
+                                let percent = ((val / total) * 100).toFixed(1);
                                 return context.label + ": " + percent + "%";
                             }
                         }
@@ -63,14 +65,12 @@
                 },
                 layout: { padding: 0 }
             },
-            plugins: [ChartDataLabels] // تفعيل الـ plugin
+            plugins: [ChartDataLabels]
         });
-        
-        plugins: [ChartDataLabels]
     }
     </script>
-<script>
-  console.log(typeof ChartDataLabels); // should NOT be "undefined"
-</script>
+    <script>
+    console.log(typeof ChartDataLabels); // should NOT be "undefined"
+    </script>
 </body>
 </html>
